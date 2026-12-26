@@ -1,0 +1,117 @@
+.charts-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  padding: 12px;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-neutral);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.chart-match {
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--accent-80);
+  white-space: nowrap;
+}
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chart-ref-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ref-measured {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 4px 0 0;
+  color: var(--text-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ref-measured > i {
+  display: inline-block;
+  width: 10px;
+  height: 2.5px;
+}
+
+.ref-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 11px;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.ref-toggle > i {
+  display: inline-block;
+  width: 8px;
+  height: 2px;
+  opacity: 0.4;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.ref-toggle.is-active {
+  background: var(--bg-surface-2);
+  color: var(--text-strong);
+  border-color: #4b5563;
+}
+
+.ref-toggle.is-active > i {
+  opacity: 1;
+}
+
+.chart-canvas {
+  width: 100%;
+  min-width: 0;
+}

@@ -1,0 +1,213 @@
+.bottom-panel-wrap {
+  flex: 0 0 auto;
+  padding: 4px 8px 8px;
+  background: var(--bg-neutral);
+  min-height: 0;
+  display: flex;
+}
+
+.bottom-panel-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.bottom-panel-tabs {
+  display: flex;
+  align-items: stretch;
+  height: var(--tabbar-height);
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.bottom-panel-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.bottom-panel-tab:hover {
+  color: var(--text-strong);
+}
+
+.bottom-panel-tab.is-active {
+  color: var(--text-strong);
+  border-bottom-color: var(--accent);
+}
+
+.bottom-panel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--error);
+}
+
+.bottom-panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.panel-form-grid {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.panel-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.panel-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-field-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-error-text {
+  color: var(--error);
+  font-size: 11px;
+  grid-column: 2;
+}
+
+.output-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  min-height: 100%;
+}
+
+.output-clear {
+  position: sticky;
+  top: -10px;
+  align-self: flex-end;
+  margin-top: -10px;
+  padding: 10px 6px 4px;
+  background: var(--bg-surface);
+  z-index: 2;
+}
+
+.output-line {
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--text-strong);
+  white-space: pre-wrap;
+}
+
+.output-return {
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--accent-80);
+  animation: oren-fade-in var(--dur-med) var(--ease-out);
+}
+
+.output-error-btn {
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--error-tint);
+  color: var(--error);
+  font-family: var(--font-code);
+  font-size: 12px;
+  text-align: left;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  animation: oren-fade-in var(--dur-med) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .output-return,
+  .output-error-btn {
+    animation-name: oren-fade-up;
+  }
+}
+
+.output-error-btn:hover {
+  background: rgba(209, 105, 105, 0.25);
+}
+
+.vars-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.vars-frame {
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--accent-80);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 65%;
+}
+
+.flat-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.flat-table th {
+  padding: 4px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.flat-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.45);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flat-table tr:last-child td {
+  border-bottom: none;
+}
+
+.flat-table .code-cell {
+  font-family: var(--font-code);
+  font-size: 11.5px;
+  color: var(--text-strong);
+}
+
+.flat-table .scope-cell {
+  color: var(--text-muted);
+}

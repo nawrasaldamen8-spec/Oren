@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Oren Logo">
+  <defs>
+    
+    <mask id="oren-cutout">
+      <rect width="512" height="512" fill="white" />
+      
+      <rect x="322" y="98" width="108" height="316" rx="30" fill="black" />
+      
+      <rect x="116" y="340" width="200" height="48" rx="24" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <rect width="512" height="512" fill="#1f1f1f" />
+
+  
+  <circle cx="256" cy="256" r="152" fill="none" stroke="#e8ebed" stroke-width="16" mask="url(#oren-cutout)" />
+
+  
+  <rect x="336" y="112" width="80" height="288" rx="20" fill="#d97757" />
+
+  
+  <rect x="128" y="352" width="176" height="24" rx="12" fill="#d97757" />
+</svg>

@@ -1,0 +1,122 @@
+.analyzer-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.analyzer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.analyzer-mode {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.analyzer-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.analyzer-body.is-stale {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.analyzer-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-neutral);
+  flex: 0 0 auto;
+  animation: oren-fade-in var(--dur-med) var(--ease-out);
+}
+
+.summary-cell {
+  padding: 8px 10px;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+
+.summary-cell:last-child {
+  border-right: none;
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.summary-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.summary-dist {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-bigo {
+  font-family: var(--font-code);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-80);
+  white-space: nowrap;
+}
+
+.analyzer-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-neutral);
+  overflow-x: auto;
+  animation: oren-fade-in var(--dur-med) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .analyzer-summary,
+  .analyzer-table-wrap {
+    animation-name: oren-fade-up;
+  }
+}
+
+.analyzer-table {
+  min-width: 360px;
+}
+
+.analyzer-table th,
+.analyzer-table td {
+  text-align: right;
+  padding: 5px 8px;
+}
+
+.analyzer-table th:first-child,
+.analyzer-table td:first-child {
+  text-align: left;
+  color: var(--text-strong);
+  font-weight: 600;
+}

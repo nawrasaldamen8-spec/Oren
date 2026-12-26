@@ -1,0 +1,126 @@
+.syntax-dialog {
+  width: min(640px, 92vw);
+  max-height: 82vh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--dur-med);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .syntax-dialog {
+    transform: translateY(4px) scale(0.985);
+  }
+}
+
+.syntax-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.syntax-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: none;
+
+    @starting-style {
+      transform: translateY(4px) scale(0.985);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+
+    @starting-style {
+      background-color: rgba(0, 0, 0, 0);
+    }
+  }
+}
+
+.syntax-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: var(--dur-med);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syntax-dialog,
+  .syntax-dialog::backdrop {
+    transition-duration: 80ms;
+  }
+}
+
+.syntax-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.syntax-dialog-header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.syntax-dialog-body {
+  padding: 0;
+}
+
+.syntax-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.syntax-table th {
+  position: sticky;
+  top: 0;
+  padding: 6px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-strong);
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.syntax-table th:first-child {
+  width: 34%;
+}
+
+.syntax-table td {
+  padding: 6px 14px;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.55);
+  vertical-align: top;
+}
+
+.syntax-table tr:last-child td {
+  border-bottom: none;
+}
+
+.syntax-construct {
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.syntax-example {
+  font-family: var(--font-code);
+  font-size: 11.5px;
+  color: var(--accent-80);
+  word-break: break-word;
+}

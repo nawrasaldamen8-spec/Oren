@@ -1,0 +1,112 @@
+.explorer {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: 0;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.explorer-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 50%;
+}
+
+.explorer-presets {
+  border-top: 1px solid var(--border);
+  flex: 0 0 auto;
+  max-height: 240px;
+}
+
+.explorer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 8px 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.explorer-list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 0 6px;
+}
+
+.explorer-empty {
+  padding: 6px 12px;
+  color: var(--text-muted);
+}
+
+.explorer-row {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 4px 0 8px;
+  border-left: 2px solid transparent;
+  gap: 2px;
+  color: var(--text);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.explorer-row:hover {
+  background: var(--bg-surface-2);
+}
+
+.explorer-row.is-active {
+  background: var(--bg-secondary);
+  color: var(--text-strong);
+  border-left-color: var(--accent);
+}
+
+.explorer-row-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.explorer-row-actions {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  flex: 0 0 auto;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.explorer-row:hover .explorer-row-actions,
+.explorer-row:focus-within .explorer-row-actions {
+  opacity: 1;
+}
+
+.explorer-delete:hover {
+  color: var(--error);
+}
+
+.explorer-rename-input {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--bg-neutral);
+  color: var(--text-strong);
+  outline: none;
+}

@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+
+  --bg-neutral: #1f1f1f;
+  --bg-surface: #252526;
+  --bg-surface-2: #2d2d2d;
+  --bg-secondary: #3c3c3c;
+
+  --accent: #d97757;
+  --accent-60: #b55d42;
+  --accent-70: #e2886b;
+  --accent-80: #f0a890;
+  --accent-tertiary: #f3c6b6;
+  --accent-tint: rgba(217, 119, 87, 0.14);
+  --error-tint: rgba(209, 105, 105, 0.16);
+
+  --text: #cccccc;
+  --text-strong: #e8ebed;
+  --text-muted: #8b949e;
+  --border: #374151;
+  --error: #d16969;
+  --inverse: #ffffff;
+
+  --viz-bar: #3c3c3c;
+  --viz-compare: #d97757;
+  --viz-swap: #f0a890;
+  --viz-write: #f3c6b6;
+  --viz-sorted: #52525b;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-code: 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  --topbar-height: 36px;
+  --tabbar-height: 32px;
+
+  --dur-fast: 100ms;
+  --dur-med: 150ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  accent-color: var(--accent);
+}

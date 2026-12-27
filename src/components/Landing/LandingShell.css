@@ -1,0 +1,393 @@
+.landing-scroll {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #181818;
+  color: var(--text-strong);
+  scroll-timeline-name: --landing-scroll;
+  scroll-timeline-axis: block;
+}
+
+/* Fixed solid Top Bar (48px, flat per OREN-DESIGN.md) */
+.landing-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-neutral);
+  border-bottom: 1px solid var(--border);
+  z-index: 40;
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing-top-cta {
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+/* Track must NOT set overflow so position: sticky works cleanly */
+.landing-track {
+  position: relative;
+  height: 720vh;
+}
+
+.landing-sentinels {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.landing-sentinel {
+  flex: 1 0 0;
+}
+
+.landing-sticky-stage {
+  position: sticky;
+  top: 48px;
+  height: calc(100vh - 48px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 16px 24px 20px;
+}
+
+/* Hero with prominent Oren logo above title + Hero Try Oren CTA */
+.landing-hero {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  z-index: 6;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.landing-hero[data-step='1'],
+.landing-hero[data-step='2'],
+.landing-hero[data-step='3'],
+.landing-hero[data-step='4'],
+.landing-hero[data-step='5'],
+.landing-hero[data-step='6'],
+.landing-hero[data-step='7'],
+.landing-hero[data-step='8'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landing-hero-logo {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--bg-neutral);
+  border: 1px solid var(--border);
+}
+
+.landing-hero-logo img {
+  display: block;
+}
+
+.landing-hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-strong);
+}
+
+.landing-hero p {
+  margin: 10px 0 0;
+  max-width: 600px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.landing-hero-cta {
+  margin-top: 16px;
+  height: 36px;
+  padding: 0 22px;
+  font-size: 13px;
+}
+
+/* Persistent 3-Column Living IDE Shell */
+.landing-ide {
+  position: relative;
+  width: min(1392px, calc(100vw - 48px));
+  height: min(740px, calc(100vh - 96px));
+  background: var(--bg-neutral);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: 168px 1.2fr 1fr;
+  overflow: hidden;
+  transform-origin: center bottom;
+  z-index: 5;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landing-ide {
+      will-change: transform;
+      animation: landing-ide-zoom linear both;
+      animation-timeline: --landing-scroll;
+      animation-range: 0% 10%;
+    }
+
+    .landing-hero {
+      animation: landing-hero-fade linear both;
+      animation-timeline: --landing-scroll;
+      animation-range: 0% 9%;
+    }
+  }
+}
+
+@keyframes landing-ide-zoom {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes landing-hero-fade {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+/* Left Explorer Rail */
+.landing-explorer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  transition: opacity 220ms var(--ease-out);
+}
+
+.landing-explorer-bar {
+  padding: 0 10px;
+}
+
+.landing-explorer-heading {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.landing-explorer-body {
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.landing-explorer-group {
+  padding: 8px 10px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.landing-explorer-row {
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-code);
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out),
+    border-left-color 120ms var(--ease-out);
+}
+
+.landing-explorer-row:hover {
+  background: var(--bg-surface-2);
+  color: var(--text-strong);
+}
+
+.landing-explorer-row.is-active {
+  background: var(--bg-surface-2);
+  border-left-color: var(--accent);
+  color: var(--text-strong);
+}
+
+/* Center Column */
+.landing-ide-center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg-neutral);
+}
+
+.landing-editor-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.landing-ide-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-surface);
+  transition: opacity 220ms var(--ease-out);
+}
+
+.landing-pane-bar {
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  border-top: 2px solid transparent;
+  flex-shrink: 0;
+  transition: border-top-color 180ms var(--ease-out);
+}
+
+/* Flat Spotlight per focus area */
+.landing-ide[data-focus='explorer'] .landing-explorer .landing-pane-bar,
+.landing-ide[data-focus='editor'] .landing-editor-pane > .landing-pane-bar,
+.landing-ide[data-focus='bottom'] .landing-bottom-strip,
+.landing-ide[data-focus='right'] .landing-ide-right > .landing-pane-bar {
+  border-top-color: var(--accent);
+}
+
+.landing-ide[data-focus='explorer'] .landing-editor-pane,
+.landing-ide[data-focus='explorer'] .landing-ide-right {
+  opacity: 0.35;
+}
+
+.landing-ide[data-focus='editor'] .landing-explorer,
+.landing-ide[data-focus='editor'] .landing-ide-right {
+  opacity: 0.35;
+}
+
+.landing-ide[data-focus='bottom'] .landing-explorer,
+.landing-ide[data-focus='bottom'] .landing-ide-right,
+.landing-ide[data-focus='bottom'] .landing-code-area {
+  opacity: 0.42;
+}
+
+.landing-ide[data-focus='right'] .landing-explorer,
+.landing-ide[data-focus='right'] .landing-editor-pane {
+  opacity: 0.35;
+}
+
+/* Tab Bars + Sliding Copper Indicator */
+.landing-tabs {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.landing-file-tab,
+.landing-tool-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: color 140ms var(--ease-out);
+}
+
+.landing-file-tab {
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+.landing-tool-tab {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.landing-file-tab:hover,
+.landing-tool-tab:hover,
+.landing-file-tab.is-active,
+.landing-tool-tab.is-active {
+  color: var(--text-strong);
+}
+
+.landing-tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease-out);
+  pointer-events: none;
+}
+
+.landing-run-badge {
+  background: var(--accent);
+  color: var(--inverse);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}
+

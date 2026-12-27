@@ -1,0 +1,300 @@
+/* Code Area with Gliding Active-Line Bar & Live Typed Line */
+.landing-code-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 14px;
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  overflow: hidden;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.landing-active-line-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 16px;
+  height: 26px;
+  background: var(--accent-tint);
+  border-left: 2px solid var(--accent);
+  transition: transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.landing-code-lines {
+  position: relative;
+  animation: landing-file-fade 220ms var(--ease-out);
+}
+
+@keyframes landing-file-fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-code-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 26px;
+  line-height: 26px;
+  padding: 0 8px;
+  white-space: pre;
+  color: var(--text-strong);
+}
+
+.landing-ln {
+  width: 18px;
+  text-align: right;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.landing-code-text {
+  display: inline;
+  white-space: pre;
+  min-height: 1.6em;
+}
+
+.landing-typed-line {
+  display: inline;
+  white-space: pre;
+}
+
+.landing-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: landing-caret-blink 900ms steps(2, start) infinite;
+}
+
+@keyframes landing-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.landing-tok-kw {
+  color: var(--accent-80);
+}
+
+.landing-tok-fn {
+  color: var(--accent-70);
+}
+
+.landing-tok-num {
+  color: var(--accent-tertiary);
+}
+
+.landing-tok-cmt {
+  color: var(--text-muted);
+}
+
+/* Autocomplete mockup matching CodeMirrorEditor.tsx */
+.landing-ac {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 210px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms var(--ease-out) 160ms, transform 220ms var(--ease-out) 160ms;
+  pointer-events: none;
+}
+
+.landing-ac.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing-ac-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 0 8px;
+  border-left: 2px solid transparent;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.landing-ac-row.is-selected {
+  background: var(--bg-secondary);
+  border-left-color: var(--accent);
+  color: var(--text-strong);
+}
+
+.landing-ac-label {
+  font-weight: 500;
+}
+
+.landing-ac-detail {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Bottom Panel Preview (Scene 3) */
+.landing-bottom-strip {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: var(--bg-surface);
+  border-top: 2px solid transparent;
+  transition:
+    max-height 240ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    border-top-color 180ms var(--ease-out);
+  pointer-events: none;
+}
+
+.landing-bottom-strip.is-visible {
+  max-height: 150px;
+  opacity: 1;
+  border-top: 2px solid var(--accent);
+}
+
+.landing-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.landing-bottom-bar .is-active {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.landing-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 8px 12px 10px;
+  align-items: center;
+}
+
+.landing-bottom-gen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.landing-gen-chip {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-neutral);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.landing-vars-table td {
+  padding: 2px 6px;
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+.landing-vars-table td:last-child {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Bare Corner Explain Slot with CSS 3D FoldText (NO box/card/badges) */
+.landing-explain-slot {
+  height: 126px;
+  border-top: 1px solid var(--border);
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-neutral);
+  flex-shrink: 0;
+  transition: opacity 220ms var(--ease-out);
+  pointer-events: none;
+}
+
+.landing-ide[data-step='0'] .landing-explain-slot,
+.landing-ide[data-step='8'] .landing-explain-slot {
+  opacity: 0;
+}
+
+.landing-fold {
+  display: inline-grid;
+  margin: 0;
+  perspective: 700px;
+}
+
+.landing-explain-slot h2 {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.25;
+}
+
+.landing-explain-slot p {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.landing-fold-layer {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.landing-fold-layer.is-in {
+  transform-origin: top center;
+  animation: landing-fold-in 240ms var(--ease-out) both;
+}
+
+.landing-fold-layer.is-out {
+  transform-origin: bottom center;
+  animation: landing-fold-out 180ms var(--ease-out) both;
+}
+
+@keyframes landing-fold-in {
+  from {
+    opacity: 0;
+    transform: rotateX(-28deg) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes landing-fold-out {
+  from {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: rotateX(24deg) translateY(-4px);
+  }
+}
+
